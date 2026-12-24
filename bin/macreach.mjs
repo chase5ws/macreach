@@ -13,7 +13,7 @@ if (command === "doctor") {
 } else if (command === "path" && rest[0] && !rest[0].startsWith("-")) {
   const cli = findCli();
   if (!cli) {
-    console.error("找不到 Tailscale，先執行 crew-remote doctor");
+    console.error("找不到 Tailscale，先執行 macreach doctor");
     process.exitCode = 1;
   } else {
     const result = await measurePath(cli, rest[0]);
@@ -26,6 +26,6 @@ if (command === "doctor") {
     process.exitCode = result.verdict === "unreachable" ? 1 : 0;
   }
 } else {
-  console.log("用法：\n  crew-remote doctor [--json]         檢查這台 Mac 的設定\n  crew-remote path <裝置名稱> [--json]  量到另一台的路徑與延遲");
+  console.log("用法：\n  macreach doctor [--json]         檢查這台 Mac 的設定\n  macreach path <裝置名稱> [--json]  量到另一台的路徑與延遲");
   process.exitCode = command ? 2 : 0;
 }

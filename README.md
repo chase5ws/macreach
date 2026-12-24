@@ -1,4 +1,4 @@
-# Crew Remote
+# macreach
 
 用 Tailscale＋RustDesk 遠端操作自己的 Mac，並用數據確認連線走的是直連還是繞路。
 Remote access to my own Mac with Tailscale + RustDesk, plus a small CLI that checks the setup and measures whether the path is direct or relayed.
@@ -34,8 +34,8 @@ flowchart LR
 需要 macOS 與 Node.js 20 以上，沒有其他相依套件。Requires macOS and Node.js 20+, no dependencies.
 
 ```bash
-node bin/crew-remote.mjs doctor
-node bin/crew-remote.mjs path <裝置名稱>
+node bin/macreach.mjs doctor
+node bin/macreach.mjs path <裝置名稱>
 ```
 
 - `doctor`：檢查 RustDesk、開機服務、IP 直接連線、Tailscale 與網路類型，沒過的附上修法。會向公開的 STUN 伺服器送出測試封包。
