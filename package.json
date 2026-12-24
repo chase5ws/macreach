@@ -1,0 +1,10 @@
+{
+  "name": "crew-remote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks and measures a Tailscale + RustDesk remote desktop setup on macOS",
+  "bin": { "crew-remote": "bin/crew-remote.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
