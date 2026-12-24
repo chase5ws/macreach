@@ -1,6 +1,8 @@
 # macreach
 
-[English](README.md)
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="macreach logo"></picture></p>
+
+[完整中英文說明 / Full bilingual README](README.md)
 
 遠端操作 Mac 很卡，是 Mac 慢，還是路線繞遠了？macreach 檢查 [Tailscale](https://github.com/tailscale/tailscale)＋[RustDesk](https://github.com/rustdesk/rustdesk) 的設定，並量出連線是直連還是中繼、延遲多少。
 
@@ -29,15 +31,18 @@ node bin/macreach.mjs doctor
 node bin/macreach.mjs path <裝置名稱>
 ```
 
-- `doctor`：檢查 RustDesk、開機服務、IP 直接連線、Tailscale 與網路類型，沒過的附上修法。會向公開的 STUN 伺服器送出測試封包。
-- `path`：量到另一台裝置的路徑，顯示直連或中繼，以及延遲中位數。
+- `doctor`：檢查 RustDesk、開機服務、IP 直接連線、Tailscale 與網路類型，沒過的附上修法。會向公開的 STUN 伺服器送出測試封包。全過結束碼 0，否則 1。
+- `path`：量到另一台裝置的路徑，顯示直連或中繼，以及延遲中位數。連不到時結束碼 1。
 - 兩者都可加 `--json`。輸出不含 IP、RustDesk ID 或密碼。
 - 文字依系統語言顯示英文或繁體中文，可用 `MACREACH_LANG=en` 或 `zh` 指定。
+
+設定步驟見 [docs/SETUP.md](docs/SETUP.md)（英文），其他方案的比較見 [docs/DECISION.md](docs/DECISION.md)（英文）。
 
 ## 測試
 
 ```bash
 npm test
+swiftc -O bench/encode.swift -o bench/encode && bench/encode   # 編碼測試
 ```
 
 ## 目前狀態
