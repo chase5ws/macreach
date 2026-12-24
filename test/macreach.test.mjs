@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { bindingRequest, mappedPort, natVerdict } from "../lib/stun.mjs";
 import { parsePing, parseStatus, summarizePing } from "../lib/tailscale.mjs";
 import { evaluate } from "../lib/checks.mjs";
+import { translator } from "../lib/lang.mjs";
 
 const reply = (port) => {
   const b = Buffer.alloc(40);
@@ -46,4 +47,12 @@ test("failed checks carry a fix", () => {
   const failed = evaluate(facts).filter((r) => !r.ok);
   assert.equal(failed.length, 3);
   assert.ok(failed.every((r) => r.fix));
+});
+
+test("English by default, Chinese for a Chinese locale", () => {
+  const facts = { rustdeskInstalled: false, nat: "hard", peersOnline: 0 };
+  const text = (env) => evaluate(facts, translator(env)).flatMap((r) => [r.title, r.fix ?? ""]).join(" ");
+  assert.doesNotMatch(text({ LANG: "en_US.UTF-8" }), /[一-龥]/);
+  assert.match(text({ LANG: "zh_TW.UTF-8" }), /已安裝/);
+  assert.doesNotMatch(text({ LANG: "zh_TW.UTF-8", MACREACH_LANG: "en" }), /[一-龥]/);
 });

@@ -1,11 +1,11 @@
-# 為什麼選 Tailscale＋RustDesk
+# Why Tailscale + RustDesk
 
-| 方案 | 結論 | 原因 |
+| Option | Decision | Reason |
 |---|---|---|
-| 只用 RustDesk 公用中繼站 | 不採用 | 直連失敗時繞到國外，來回約 148 ms |
-| 自己寫（WebRTC＋Swift） | 停止 | 編碼夠快，但鍵盤對應、輸入法、重連與安全性要長期投入 |
-| 影像走自己的網域（Cloudflare Tunnel） | 不採用 | 實測經過洛杉磯節點，延遲與中繼站相近 |
-| Chrome 遠端桌面 | 備案 | 最省事，未實測 |
-| Tailscale＋RustDesk | 採用 | 沿用現有工具，不開放公網連接埠；是否直連可以量測 |
+| RustDesk's public relay only | No | Goes overseas when a direct connection fails, about 148 ms round trip |
+| Writing my own (WebRTC + Swift) | Stopped | Encoding is fast enough, but keyboard mapping, input methods, reconnecting and security need long-term work |
+| Video through my own domain (Cloudflare Tunnel) | No | Measured through Los Angeles, with latency close to the relay |
+| Chrome Remote Desktop | Backup | Least effort, not measured |
+| Tailscale + RustDesk | Yes | Uses existing tools, opens no public ports, and the route can be measured |
 
-Mac 端的 NAT 測試顯示對外連接埠固定，適合直連。最後能否直連，還要看另一台的網路。
+A stable outbound port on the Mac makes a direct connection likely, but the other computer's network matters too.

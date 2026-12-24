@@ -1,7 +1,7 @@
 {
   "name": "macreach",
   "version": "0.1.0",
-  "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Checks and measures a Tailscale + RustDesk remote desktop setup on macOS",
   "bin": { "macreach": "bin/macreach.mjs" },
