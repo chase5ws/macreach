@@ -4,7 +4,7 @@
 
 檢查 Tailscale＋RustDesk 遠端連線到 Mac 是直連還是走中繼、延遲多少的命令列工具 · A CLI that tells you whether your Tailscale + RustDesk connection to a Mac is direct or relayed, and how slow it is
 
-![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=nodedotjs&logoColor=white) ![macOS](https://img.shields.io/badge/platform-macOS-000000?logo=apple&logoColor=white) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![tests](https://img.shields.io/badge/tests-7%20passing-brightgreen) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=nodedotjs&logoColor=white) ![Platform](https://img.shields.io/badge/platform-macOS-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 技術簡報（完整技術圖）/ Tech slides (full diagrams): https://chase5ws.com/os/slides/macreach/ · 技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者網站 / Author: https://chase5ws.com · 繁體中文 / Chinese only: [README.zh-TW.md](README.zh-TW.md)
 
