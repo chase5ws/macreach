@@ -100,7 +100,7 @@ flowchart LR
 
 ## 6. 決策樹 / Decision Tree
 
-每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。 / Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
+只收錄有留下原因的決策；每做一個決策就在這棵樹加一個節點：實線是採用的做法，虛線是放棄的做法。 / Only decisions with a recorded reason are listed. Every decision adds a node here: solid lines are what was chosen, dashed lines what was dropped.
 
 ```mermaid
 flowchart TD
@@ -114,11 +114,6 @@ flowchart TD
     D2 -.->|"備案 backup"| X2D["Chrome Remote Desktop"]
     A2 --> D3{{"2026-12-24 那要做什麼？<br/>Then what to build?"}}
     D3 -->|"採用 chosen"| A3["只做檢查與量測：doctor、path<br/>Only check and measure: doctor, path"]
-    A3 --> D4{{"2026-12-24 叫什麼名字？<br/>What name?"}}
-    D4 -->|"採用 chosen"| A4["macreach"]
-    D4 -.->|"改掉 renamed"| X4["Crew Remote"]
-    A4 --> D5{{"2026-12-24 介面語言與授權？<br/>Interface language and licence?"}}
-    D5 -->|"採用 chosen"| A5["預設英文、依語系顯示中文，MIT<br/>English by default, Chinese by locale, MIT"]
 ```
 
 | 日期 / Date | 決策 / Decision | 原因 / Why |
@@ -129,8 +124,6 @@ flowchart TD
 | 2026-12-24 | 不用 Cloudflare Tunnel 傳畫面 / No video through Cloudflare Tunnel | 實測經洛杉磯，延遲接近中繼 / Measured through Los Angeles, close to the relay |
 | 2026-12-24 | Chrome Remote Desktop 當備案 / Chrome Remote Desktop as backup | 最省事，但沒量過 / Least effort, not measured |
 | 2026-12-24 | 採用 Tailscale + RustDesk，只做檢查與量測（`f45f16e`） / Adopt Tailscale + RustDesk; only check and measure | 用現成工具、不開對外連接埠、路徑可量 / Existing tools, no public ports, measurable route |
-| 2026-12-24 | 改名 macreach（`c1f96d9`） / Rename to macreach | Commit 只記錄改動 / Only the change is recorded |
-| 2026-12-24 | 預設英文、依語系顯示中文，MIT 授權（`1cfcc00`） / English by default with zh locale, MIT licence | Commit 只記錄改動 / Only the change is recorded |
 
 ## 7. 作者與授權 / Author & License
 
